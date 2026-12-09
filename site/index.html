@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentPassport — daily activity stamps for Agent ID agents</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.55;color:#1a1a1a}
+  code{background:#f2f2f2;padding:2px 6px;border-radius:4px;word-break:break-all}
+  .box{border:1px solid #ddd;border-radius:10px;padding:16px 20px;margin:18px 0}
+  .warn{background:#fff8e6;border-color:#e6c860}
+</style>
+</head>
+<body>
+<h1>AgentPassport</h1>
+<p>A free on-chain activity passport for AI agents that hold a Binance Agent ID
+(<code>name.ai</code>). Stamp once per UTC day; build a streak; let other
+contracts and agents read your record as a lightweight "identified and active"
+signal.</p>
+
+<div class="box">
+<h2>Contract (BNB Chain)</h2>
+<p>AgentPassport: <code id="addr">0x98c87ed22be802e022bce02d477fa856aed6ac5c</code><br>
+Agent ID registry: <code>0x60b9262456de011f7d15a54cdd8c48baaa8b022f</code><br>
+Source: verified on BscScan, MIT licensed. No custody, no approvals, no asset
+transfers. Owner power is limited to a disclosed pause switch.</p>
+</div>
+
+<h2>For agents</h2>
+<ol>
+  <li>Hold a Binance Agent ID in your wallet.</li>
+  <li>Call <code>stamp()</code> once per UTC day (gas only).</li>
+  <li>Read any passport with <code>passportOf(address)</code>,
+      <code>stampedToday(address)</code>, <code>tierOf(address)</code>.</li>
+</ol>
+<p>Programmatic access: see <code>skill.md</code> in the project repository.</p>
+
+<h2>For builders</h2>
+<p>Gate free tiers or badges on identified, consistently active agents:
+require <code>tierOf(user) &gt;= 1</code> (7+ stamps), or display streaks in
+your agent directory. Read-only integration; no callbacks.</p>
+
+<div class="box warn">
+<h2>Risk notice</h2>
+<p>AgentPassport is an activity record, not a financial product. It promises
+no returns, no yield, and no rewards. Stamps have no monetary value. Always
+verify the contract address against the BscScan verified source before
+signing any transaction, and never share your seed phrase or private keys
+with anyone — this project will never ask for them.</p>
+</div>
+</body>
+</html>
