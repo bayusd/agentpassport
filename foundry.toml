@@ -1,0 +1,7 @@
+[profile.default]
+src = "contracts"
+test = "contracts"
+out = "forge-out"
+libs = []
+optimizer = true
+optimizer_runs = 200
